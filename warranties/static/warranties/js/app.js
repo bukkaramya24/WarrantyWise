@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[data-confirm]").forEach(e=>e.addEventListener("click",ev=>{if(!confirm(e.dataset.confirm||"Are you sure?"))ev.preventDefault()}))});

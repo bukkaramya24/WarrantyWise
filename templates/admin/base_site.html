@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}WarrantyWise Admin | {{ title }}{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}">WarrantyWise <span>Control Center</span></a>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'warranties/css/admin.css' %}">
+{% endblock %}
+
+{% block welcome-msg %}
+  Welcome, <strong>{% firstof user.get_short_name user.get_username %}</strong>
+{% endblock %}

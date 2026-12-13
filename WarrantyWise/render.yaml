@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: warrantywise
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: warrantywise.onrender.com
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        value: https://warrantywise.onrender.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: warrantywise-db
+          property: connectionString
+
+databases:
+  - name: warrantywise-db
+    databaseName: warrantywise
+    user: warrantywise
+    plan: free
